@@ -179,6 +179,13 @@ fun GameBoard(
             onCompleted(moves, elapsedMillis)
         }
     }
+    // Pide reseña al completar el nivel 3 o uno posterior
+    LaunchedEffect(isCompleted) {
+        if (isCompleted && level.number >= 3) {
+            kotlinx.coroutines.delay(2500)
+            pedirResena(context)
+        }
+    }
     val elapsedMillis = if (isCompleted) {
         (SystemClock.elapsedRealtime() - startElapsedRealtime).coerceAtLeast(0L)
     } else {

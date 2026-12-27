@@ -22,6 +22,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ThumbUp
+import cisneros.memoramasaludjacc.ui.recomendarApp
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
@@ -610,6 +612,13 @@ fun App() {
                                 }
                             }) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Regresar")
+                            }
+                        }
+                    },
+                    actions = {
+                        if (playingLevel == null && introLevel == null) {
+                            IconButton(onClick = { recomendarApp(context) }) {
+                                Icon(Icons.Filled.ThumbUp, contentDescription = "Recomendar app")
                             }
                         }
                     }

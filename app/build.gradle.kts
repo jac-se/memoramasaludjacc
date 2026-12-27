@@ -69,6 +69,7 @@ dependencies {
 
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.play.services.games.v2)
+    implementation("com.google.android.play:review:2.0.2")
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.androidx.fragment.ktx)
 }
