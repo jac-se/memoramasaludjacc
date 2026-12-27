@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Divider
@@ -38,7 +41,10 @@ fun AddThemeDialog(
         title = { Text("Nuevo tema") },
         text = {
             Column(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .imePadding()
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 OutlinedTextField(
@@ -54,12 +60,16 @@ fun AddThemeDialog(
                         value = left,
                         onValueChange = { left = it },
                         label = { Text("Carta A (ej. 🥕 Zanahoria)") },
+                        minLines = 2,
+                        maxLines = 4,
                         modifier = Modifier.weight(1f)
                     )
                     OutlinedTextField(
                         value = right,
                         onValueChange = { right = it },
                         label = { Text("Carta B (ej. Cuida la vista)") },
+                        minLines = 2,
+                        maxLines = 4,
                         modifier = Modifier.weight(1f)
                     )
                 }

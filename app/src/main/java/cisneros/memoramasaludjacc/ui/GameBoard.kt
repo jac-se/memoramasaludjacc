@@ -52,7 +52,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -150,7 +149,10 @@ fun GameBoard(
 ) {
     val pack = level.pack
     val themeColor = pack.themeColor
-    val onTheme = if (themeColor.luminance() > 0.5f) Color.Black else Color.White
+    val levelBadgeContainerColor = MaterialTheme.colorScheme.primaryContainer
+    val levelBadgeContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+    val completedContainerColor = MaterialTheme.colorScheme.tertiaryContainer
+    val completedContentColor = MaterialTheme.colorScheme.onTertiaryContainer
 
     var seed by rememberSaveable(level.number, difficulty) { mutableStateOf(0) }
     var openedIds by rememberSaveable(level.number, seed, difficulty) { mutableStateOf<List<Int>>(emptyList()) }
@@ -194,7 +196,7 @@ fun GameBoard(
     fun shareProgress() {
         val diffLabel = difficultyLabels[difficulty.coerceIn(0, 3)]
         val msg = buildString {
-            appendLine("🏥 ¡Completé el nivel ${level.number} \"${pack.title}\" en Memorama Salud JACC!")
+            appendLine("🏥 ¡Completé el nivel ${level.number} \"${pack.title}\" en JACC Memorama Salud!")
             appendLine("🎯 Lo resolví en $moves movimientos con dificultad $diffLabel")
             appendLine("🔓 Llevo ${unlockedLevelLimit} de ${levels.size} niveles completados")
             appendLine("🎮 ¿Puedes superarme?")
@@ -205,7 +207,7 @@ fun GameBoard(
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, msg)
-            putExtra(Intent.EXTRA_SUBJECT, "¡Mi progreso en Memorama Salud JACC!")
+            putExtra(Intent.EXTRA_SUBJECT, "¡Mi progreso en JACC Memorama Salud!")
         }
         context.startActivity(Intent.createChooser(intent, "Compartir logro"))
     }
@@ -296,20 +298,20 @@ fun GameBoard(
         Card(
             modifier = modifier,
             colors = CardDefaults.cardColors(
-                containerColor = themeColor.copy(alpha = 0.1f)
+                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
             ),
             shape = MaterialTheme.shapes.large
         ) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Box(
-                        modifier = Modifier.size(40.dp).clip(CircleShape).background(themeColor),
+                        modifier = Modifier.size(40.dp).clip(CircleShape).background(levelBadgeContainerColor),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = level.number.toString(),
                             fontWeight = FontWeight.Bold,
-                            color = onTheme,
+                            color = levelBadgeContentColor,
                             style = MaterialTheme.typography.titleMedium
                         )
                     }
@@ -347,7 +349,7 @@ fun GameBoard(
                             text = bestMoves?.toString() ?: "—",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = if (bestMoves != null) Color(0xFF2E7D32) else MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (bestMoves != null) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -362,7 +364,7 @@ fun GameBoard(
 
                 AnimatedVisibility(visible = isCompleted, enter = fadeIn(), exit = fadeOut()) {
                     Surface(
-                        color = Color(0xFFE8F5E9), contentColor = Color(0xFF1B5E20),
+                        color = completedContainerColor, contentColor = completedContentColor,
                         shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
@@ -403,8 +405,8 @@ fun GameBoard(
                     onClick = { shareProgress() },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = if (isCompleted) Color(0xFF2E7D32) else MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor   = if (isCompleted) Color.White else MaterialTheme.colorScheme.onSecondaryContainer
+                        containerColor = if (isCompleted) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor   = if (isCompleted) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 ) {
                     Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))

@@ -54,7 +54,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -109,6 +108,17 @@ fun LevelItem(
 ) {
     val context = LocalContext.current
     val bestMoves by ProgressStore.bestMovesFlow(context, level.number).collectAsState(initial = null)
+    val completedColor = MaterialTheme.colorScheme.tertiary
+    val badgeContainerColor = if (unlocked) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant
+    }
+    val badgeContentColor = if (unlocked) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
 
     Card(
         modifier = Modifier
@@ -139,15 +149,13 @@ fun LevelItem(
                 modifier = Modifier
                     .size(36.dp)
                     .clip(CircleShape)
-                    .background(
-                        if (unlocked) level.pack.themeColor else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
-                    ),
+                    .background(badgeContainerColor),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = level.number.toString(),
                     fontWeight = FontWeight.Bold,
-                    color = if (unlocked) Color.Black.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                    color = badgeContentColor,
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
@@ -174,7 +182,7 @@ fun LevelItem(
                         "Bloqueado"
                     },
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (unlocked && bestMoves != null) Color(0xFF2E7D32) else MaterialTheme.colorScheme.onSurfaceVariant
+                    color = if (unlocked && bestMoves != null) completedColor else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -190,7 +198,7 @@ fun LevelItem(
                 Icon(
                     imageVector = Icons.Filled.Check,
                     contentDescription = "Completado",
-                    tint = Color(0xFF2E7D32),
+                    tint = completedColor,
                     modifier = Modifier.size(16.dp)
                 )
             }
@@ -490,7 +498,7 @@ private fun CompactPlayGamesScreen(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(
                 containerColor = if (playGamesSignedIn) {
-                    Color(0xFF2E7D32).copy(alpha = 0.12f)
+                    MaterialTheme.colorScheme.tertiaryContainer
                 } else {
                     MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
                 }
@@ -505,7 +513,8 @@ private fun CompactPlayGamesScreen(
                 Button(
                     onClick = onConnect,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (playGamesSignedIn) Color(0xFF2E7D32) else MaterialTheme.colorScheme.primary
+                        containerColor = if (playGamesSignedIn) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
+                        contentColor = if (playGamesSignedIn) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onPrimary
                     )
                 ) {
                     Icon(Icons.Filled.Person, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -590,7 +599,7 @@ fun App() {
             contentWindowInsets = WindowInsets.safeDrawing,
             topBar = {
                 CenterAlignedTopAppBar(
-                    title = { Text("Memorama Salud JACC") },
+                    title = { Text("JACC Memorama Salud") },
                     navigationIcon = {
                         if (playingLevel != null || introLevel != null) {
                             IconButton(onClick = {
@@ -716,7 +725,8 @@ fun App() {
                                             }
                                         },
                                         colors = ButtonDefaults.buttonColors(
-                                            containerColor = if (playGamesSignedIn) Color(0xFF2E7D32) else MaterialTheme.colorScheme.primary
+                                            containerColor = if (playGamesSignedIn) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
+                                            contentColor = if (playGamesSignedIn) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onPrimary
                                         )
                                     ) {
                                         Icon(Icons.Filled.Person, contentDescription = null, modifier = Modifier.size(18.dp))

@@ -47,7 +47,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -75,7 +74,8 @@ fun LevelIntroScreen(
     onSkip: () -> Unit
 ) {
     val themeColor = level.pack.themeColor
-    val onTheme = if (themeColor.luminance() > 0.5f) Color.Black else Color.White
+    val levelBadgeContainerColor = MaterialTheme.colorScheme.primaryContainer
+    val levelBadgeContentColor = MaterialTheme.colorScheme.onPrimaryContainer
     val story = level.story
 
     // Phase: 0 = story dialog, 1 = hints screen
@@ -130,7 +130,7 @@ fun LevelIntroScreen(
 
                     // Level badge
                     Surface(
-                        color = themeColor,
+                        color = levelBadgeContainerColor,
                         shape = RoundedCornerShape(24.dp),
                         modifier = Modifier.padding(bottom = 8.dp)
                     ) {
@@ -139,7 +139,7 @@ fun LevelIntroScreen(
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = onTheme
+                            color = levelBadgeContentColor
                         )
                     }
 
@@ -213,8 +213,8 @@ fun LevelIntroScreen(
                             onClick = handleStoryTap,
                             modifier = Modifier.weight(2f),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = themeColor,
-                                contentColor = onTheme
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
                             )
                         ) { Text("Ver pistas →") }
                     }
@@ -333,8 +333,8 @@ fun LevelIntroScreen(
                             onClick = onStart,
                             modifier = Modifier.weight(2f),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = themeColor,
-                                contentColor = onTheme
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
                             )
                         ) { Text("¡Empezar! 🎮") }
                     }
