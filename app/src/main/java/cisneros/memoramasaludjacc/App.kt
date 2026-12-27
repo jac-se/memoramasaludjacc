@@ -617,7 +617,7 @@ fun App() {
                     },
                     actions = {
                         if (playingLevel == null && introLevel == null) {
-                            IconButton(onClick = { recomendarApp(context) }) {
+                            IconButton(onClick = { recomendarApp(ctx) }) {
                                 Icon(Icons.Filled.ThumbUp, contentDescription = "Recomendar app")
                             }
                         }
