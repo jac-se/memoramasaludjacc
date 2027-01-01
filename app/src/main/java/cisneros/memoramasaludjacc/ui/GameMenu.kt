@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 private const val POLITICA_PRIVACIDAD =
-    "https://www.termsfeed.com/live/771d5e1b-fe2f-43e2-a85a-7e50e2a31b40"
+    "https://jac-se.github.io/memoramasaludjacc/privacidad.html"
 
 @Composable
 fun GameMenuScreen(onMemorama: () -> Unit, onLoteria: () -> Unit, onSopa: () -> Unit, onMahjong: () -> Unit, onAlbum: () -> Unit) {
