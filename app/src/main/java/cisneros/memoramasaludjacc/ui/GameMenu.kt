@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import cisneros.memoramasaludjacc.ads.Ads
 import cisneros.memoramasaludjacc.playgames.findActivity
 import androidx.compose.runtime.Composable
@@ -21,6 +22,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+private const val POLITICA_PRIVACIDAD =
+    "https://www.termsfeed.com/live/771d5e1b-fe2f-43e2-a85a-7e50e2a31b40"
 
 @Composable
 fun GameMenuScreen(onMemorama: () -> Unit, onLoteria: () -> Unit, onSopa: () -> Unit, onMahjong: () -> Unit, onAlbum: () -> Unit) {
@@ -34,6 +38,10 @@ fun GameMenuScreen(onMemorama: () -> Unit, onLoteria: () -> Unit, onSopa: () -> 
         GameOption("🔤", "Sopa de letras", "Busca palabras de salud", onSopa)
         GameOption("🀄", "Mahjong de la salud", "Junta las fichas iguales", onMahjong)
         GameOption("🃏", "Mi álbum", "Tus cartas coleccionadas", onAlbum)
+        val uriHandler = LocalUriHandler.current
+        TextButton(onClick = { runCatching { uriHandler.openUri(POLITICA_PRIVACIDAD) } }) {
+            Text("Política de privacidad", fontSize = 18.sp)
+        }
         if (Ads.privacyOptionsRequired) {
             val activity = LocalContext.current.findActivity()
             TextButton(onClick = { activity?.let(Ads::showPrivacyOptions) }) {
