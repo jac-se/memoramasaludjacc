@@ -12,7 +12,17 @@ object ThemeRepository {
         val description: String,
         val story: String,
         val pack: ThemePack
-    )
+    ) {
+        /** Quién narra la historia del nivel. */
+        val doctor: String
+            get() = when (number) {
+                4, in 41..50, in 61..70 -> "Dra. Gaby"
+                6 -> "Dra. Celeste"
+                40 -> "Dr. Jesús"
+                in 51..60 -> "Dr. Mateo"
+                else -> "Dr. César"
+            }
+    }
 
     private fun buildLevel(
         number: Int,
@@ -344,21 +354,13 @@ object ThemeRepository {
             CardPair(left = "🚑 Alarma", right = "Pedir ayuda")
         )),
         buildLevel(40, "EcoSalud: Humo en Casa", "Identifica como reducir humo y proteger vias respiratorias.",
-            "¡Hola! Soy la Dr Jesús👨‍⚕️ El humo en interiores 🏠 puede irritar pulmones. Cocinar con ventilacion 🪟 reduce concentracion. Evitar quemar basura 🔥 disminuye toxicos. Mantener estufa en buen estado 🛠️ mejora la combustion. Y si hay tos o irritacion 😮‍💨, sal a un lugar con aire limpio.",
+            "¡Hola! Soy el Dr. Jesús👨‍⚕️ El humo en interiores 🏠 puede irritar pulmones. Cocinar con ventilacion 🪟 reduce concentracion. Evitar quemar basura 🔥 disminuye toxicos. Mantener estufa en buen estado 🛠️ mejora la combustion. Y si hay tos o irritacion 😮‍💨, sal a un lugar con aire limpio.",
             Color(0xFFB7E4C7), listOf(
             CardPair(left = "🏠 Humo", right = "Irrita pulmones"),
             CardPair(left = "🪟 Ventilacion", right = "Reduce humo"),
             CardPair(left = "🔥 No quemar", right = "Menos toxicos"),
             CardPair(left = "🛠️ Estufa", right = "Mejor combustion")
         )) ,
-                buildLevel(41, "Salud Menstrual", "Reconoce cambios normales y señales de alerta en el ciclo menstrual.",
-        "¡Hola! Soy la Dra. Gaby 👩‍⚕️. Hoy hablamos del ciclo menstrual 🩸, algo totalmente normal. Un ciclo regular 📅 dura entre 21 y 35 días. El dolor moderado 😣 puede aliviarse con calor y descanso. Pero un dolor muy intenso 🚨 que no cede puede ser señal de algo que revisar. Llevar registro 📓 de tu ciclo ayuda a conocer tu cuerpo. ¡Encuentra los pares!",
-        Color(0xFFFCE4EC), listOf(
-            CardPair(left = "🩸 Ciclo normal", right = "21 a 35 días"),
-            CardPair(left = "😣 Dolor leve", right = "Calor y descanso"),
-            CardPair(left = "🚨 Dolor intenso", right = "Revisar con médico"),
-            CardPair(left = "📓 Registro", right = "Conoce tu cuerpo")
-        )),
         buildLevel(41, "Salud Menstrual", "Reconoce cambios normales y señales de alerta en el ciclo menstrual.",
             "¡Hola! Soy la Dra. Gaby 👩‍⚕️. Hoy hablamos del ciclo menstrual 🩸, algo totalmente normal. Un ciclo regular 📅 dura entre 21 y 35 días. El dolor moderado 😣 puede aliviarse con calor y descanso. Pero un dolor muy intenso 🚨 que no cede puede ser señal de algo que revisar. Llevar registro 📓 de tu ciclo ayuda a conocer tu cuerpo. ¡Encuentra los pares!",
             Color(0xFFFCE4EC), listOf(

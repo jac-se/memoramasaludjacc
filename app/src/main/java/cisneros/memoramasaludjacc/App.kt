@@ -568,7 +568,9 @@ fun App() {
     val activity = ctx.findActivity()
     val scope = rememberCoroutineScope()
     val levels = ThemeRepository.levels
-    val unlockedLevel by ProgressStore.unlockedLevelFlow(ctx).collectAsState(initial = 1)
+    val storedUnlockedLevel by ProgressStore.unlockedLevelFlow(ctx).collectAsState(initial = 1)
+    // Puede haber un número de más guardado por el nivel 41 duplicado
+    val unlockedLevel = storedUnlockedLevel.coerceAtMost(levels.size)
     val sidekick = remember(activity) { activity?.let { PlayGamesSidekick(it) } }
     var selectedLevelNumber by rememberSaveable { mutableStateOf(1) }
     var playingLevelNumber by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -855,7 +857,7 @@ fun App() {
                                     "Nivel $nextLevel desbloqueado en ${elapsedMillis / 1000}s. Meta adaptiva: bajar de $target movimientos."
                                 }
                             } else {
-                                "Completaste los 20 niveles. Repite para mejorar puntajes."
+                                "Completaste los ${levels.size} niveles. Repite para mejorar puntajes."
                             }
                         },
                         canShowLeaderboard = playGamesSignedIn && leaderboardId != null,

@@ -62,7 +62,7 @@ private val difficultyColors = listOf(
 
 /**
  * Two-phase intro screen:
- *   Phase 1 — Dr. César narrative dialog with typewriter effect.
+ *   Phase 1 — Doctor narrative dialog with typewriter effect.
  *   Phase 2 — Hint/preview screen with card emoji hints & difficulty indicator.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -143,7 +143,7 @@ fun LevelIntroScreen(
                         )
                     }
 
-                    // Dr. Cesar avatar
+                    // Avatar del narrador
                     Box(
                         modifier = Modifier
                             .size(96.dp)
@@ -151,7 +151,7 @@ fun LevelIntroScreen(
                             .background(MaterialTheme.colorScheme.primaryContainer),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("👨‍⚕️", fontSize = 52.sp)
+                        Text(if (level.doctor.startsWith("Dra.")) "👩‍⚕️" else "👨‍⚕️", fontSize = 52.sp)
                     }
 
                     Spacer(Modifier.height(8.dp))
@@ -174,7 +174,7 @@ fun LevelIntroScreen(
                                     .verticalScroll(storyScrollState)
                             ) {
                                 Text(
-                                    text = "Dr. César:",
+                                    text = "${level.doctor}:",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Bold
