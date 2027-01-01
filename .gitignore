@@ -13,3 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Claves de firma: nunca subirlas
+/key
+/firma/key
+*.jks
+*.keystore
+*.p12
+*.pepk
