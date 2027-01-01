@@ -63,6 +63,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.activity.compose.BackHandler
+import cisneros.memoramasaludjacc.ui.GameMenuScreen
+import cisneros.memoramasaludjacc.ui.LoteriaScreen
+import cisneros.memoramasaludjacc.ui.SopaScreen
+import cisneros.memoramasaludjacc.ui.MahjongScreen
+import cisneros.memoramasaludjacc.ui.AlbumScreen
+import cisneros.memoramasaludjacc.ui.rememberPremio
+import cisneros.memoramasaludjacc.ui.rememberAdBreak
 import cisneros.memoramasaludjacc.data.ThemeRepository
 import cisneros.memoramasaludjacc.playgames.PlayGamesSidekick
 import cisneros.memoramasaludjacc.playgames.findActivity
@@ -73,6 +81,8 @@ import cisneros.memoramasaludjacc.util.ProgressStore
 import kotlinx.coroutines.launch
 
 private val difficultyNames = listOf("Facil", "Normal", "Dificil", "Experto")
+
+private enum class Section { Menu, Memorama, Loteria, Sopa, Mahjong, Album }
 
 private enum class HomeScreen {
     LevelPicker,
@@ -584,6 +594,10 @@ fun App() {
         mutableStateOf(if (isCompactScreen) HomeScreen.LevelPicker else HomeScreen.MainMenu)
     }
 
+    var section by rememberSaveable { mutableStateOf(Section.Menu) }
+    // true cuando hay un nivel terminado que todavía no cuenta para la pausa de anuncio
+    var levelFinished by rememberSaveable { mutableStateOf(false) }
+
     if (selectedLevelNumber > unlockedLevel) {
         selectedLevelNumber = levels.first { it.number <= unlockedLevel }.number
     }
@@ -599,20 +613,37 @@ fun App() {
     }
 
     MemoramaSaludJaccTheme {
+        val adBreak = rememberAdBreak()
+        val premiar = rememberPremio()
+        fun leaveLevel(next: () -> Unit) {
+            if (levelFinished) {
+                levelFinished = false
+                adBreak.gameOver(next)
+            } else {
+                next()
+            }
+        }
+        fun goBack() {
+            if (playingLevelNumber != null || introLevelNumber != null) {
+                leaveLevel {
+                    playingLevelNumber = null
+                    introLevelNumber = null
+                    if (isCompactScreen) homeScreen = HomeScreen.MainMenu
+                }
+            } else {
+                section = Section.Menu
+            }
+        }
+        BackHandler(enabled = section != Section.Menu) { goBack() }
+
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
             topBar = {
                 CenterAlignedTopAppBar(
                     title = { Text("JACC Memorama Salud") },
                     navigationIcon = {
-                        if (playingLevel != null || introLevel != null) {
-                            IconButton(onClick = {
-                                playingLevelNumber = null
-                                introLevelNumber = null
-                                if (isCompactScreen) {
-                                    homeScreen = HomeScreen.MainMenu
-                                }
-                            }) {
+                        if (section != Section.Menu) {
+                            IconButton(onClick = { goBack() }) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Regresar")
                             }
                         }
@@ -633,7 +664,23 @@ fun App() {
                     .padding(inner),
                 color = MaterialTheme.colorScheme.background
             ) {
-                if (introLevel != null) {
+                if (section == Section.Menu) {
+                    GameMenuScreen(
+                        onMemorama = { section = Section.Memorama },
+                        onLoteria = { section = Section.Loteria },
+                        onSopa = { section = Section.Sopa },
+                        onMahjong = { section = Section.Mahjong },
+                        onAlbum = { section = Section.Album }
+                    )
+                } else if (section == Section.Loteria) {
+                    LoteriaScreen(adBreak, premiar)
+                } else if (section == Section.Sopa) {
+                    SopaScreen(adBreak, premiar)
+                } else if (section == Section.Mahjong) {
+                    MahjongScreen(adBreak, premiar)
+                } else if (section == Section.Album) {
+                    AlbumScreen()
+                } else if (introLevel != null) {
                     val currentIntro = introLevel
                     LevelIntroScreen(
                         level = currentIntro,
@@ -831,12 +878,16 @@ fun App() {
                         levels = levels,
                         unlockedLevelLimit = unlockedLevel,
                         difficulty = selectedDifficulty,
-                        onNavigateToLevel = {
-                            playingLevelNumber = it.number
-                            selectedLevelNumber = it.number
+                        onNavigateToLevel = { target ->
+                            leaveLevel {
+                                playingLevelNumber = target.number
+                                selectedLevelNumber = target.number
+                            }
                         },
-                        onExit = { playingLevelNumber = null },
+                        onExit = { leaveLevel { playingLevelNumber = null } },
                         onCompleted = { moves, elapsedMillis ->
+                            if (!levelFinished) premiar()
+                            levelFinished = true
                             val currentNumber = current.number
                             val nextLevel = (currentNumber + 1).coerceAtMost(levels.size)
                             val target = targetMovesFor(currentNumber, current.pack.pairs.size)

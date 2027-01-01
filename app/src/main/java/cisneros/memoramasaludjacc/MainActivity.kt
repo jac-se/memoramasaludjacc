@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
+import cisneros.memoramasaludjacc.ads.Ads
 import com.google.android.gms.games.PlayGamesSdk
 
 class MainActivity : ComponentActivity() {
@@ -11,6 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         PlayGamesSdk.initialize(this)
+        Ads.init(this)
         setContent { App() }
     }
 }

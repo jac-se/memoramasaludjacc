@@ -16,6 +16,7 @@ coroutinesPlayServices = "1.11.0"
 androidxFragment = "1.8.9"
 
 [libraries]
+play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version = "24.9.0" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

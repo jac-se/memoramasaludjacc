@@ -239,9 +239,9 @@ fun GameBoard(
             val totalVerticalSpacing = spacing * (rows - 1)
             val cellWidth = (maxWidth - totalHorizontalSpacing) / cols
             val cellHeight = (maxHeight - totalVerticalSpacing) / rows
-            val widthFromHeight = cellHeight * cardAspectRatio
-            val cardWidth = if (widthFromHeight < cellWidth) widthFromHeight else cellWidth
-            val cardHeight = cardWidth / cardAspectRatio
+            // cartas a todo lo ancho de la celda para que las palabras largas no se corten
+            val cardWidth = cellWidth
+            val cardHeight = minOf(cellHeight, cardWidth / cardAspectRatio)
 
             Column(
                 modifier = Modifier.fillMaxSize(),

@@ -3,14 +3,32 @@ package cisneros.memoramasaludjacc.util
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import cisneros.memoramasaludjacc.model.CartaAlbum
+import cisneros.memoramasaludjacc.model.cartaNueva
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 private val KEY_UNLOCKED_LEVEL = intPreferencesKey("unlocked_level")
 private val KEY_STORY_LEVEL    = intPreferencesKey("story_current_level")
 private val KEY_DIFFICULTY     = intPreferencesKey("adaptive_difficulty") // 0=Easy,1=Normal,2=Hard,3=Expert
+private val KEY_ALBUM        = stringSetPreferencesKey("album_cartas")
 
 object ProgressStore {
+
+    fun albumFlow(context: Context): Flow<Set<String>> =
+        context.dataStore.data.map { prefs -> prefs[KEY_ALBUM] ?: emptySet() }
+
+    /** Agrega una carta que falte y la devuelve; null si ya están todas. */
+    suspend fun ganarCarta(context: Context): CartaAlbum? {
+        var ganada: CartaAlbum? = null
+        context.dataStore.edit { prefs ->
+            val actuales = prefs[KEY_ALBUM] ?: emptySet()
+            ganada = cartaNueva(actuales)
+            ganada?.let { prefs[KEY_ALBUM] = actuales + it.id }
+        }
+        return ganada
+    }
 
     // ─── Unlocked Levels ──────────────────────────────────────────────────────
 

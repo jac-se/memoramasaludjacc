@@ -72,4 +72,6 @@ dependencies {
     implementation("com.google.android.play:review:2.0.2")
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.androidx.fragment.ktx)
+    // Anuncios de prueba: solo en debug para no cambiar la versión publicada
+    debugImplementation(libs.play.services.ads)
 }

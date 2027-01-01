@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -50,7 +49,6 @@ fun CardItem(
 
     Card(
         modifier = modifier
-            .aspectRatio(0.85f)
             .graphicsLayer {
                 rotationY = rotation
                 cameraDistance = 12 * density
@@ -79,7 +77,7 @@ fun CardItem(
                 // Back of the card (boca abajo)
                 Text(
                     text = "🂠",
-                    fontSize = 36.sp,
+                    fontSize = 48.sp,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     textAlign = TextAlign.Center
                 )
@@ -107,12 +105,17 @@ private fun FittingCardText(text: String) {
         contentAlignment = Alignment.Center
     ) {
         val scrollState = rememberScrollState()
-        val fontSize = when {
-            maxWidth < 56.dp || maxHeight < 64.dp -> 10.sp
-            text.length > 28 -> 11.sp
-            text.length > 20 -> 12.sp
-            else -> 13.sp
+        val longestWord = text.split(" ").maxOf { it.length }
+        val baseSize = when {
+            maxWidth < 56.dp || maxHeight < 64.dp -> 12.sp
+            maxWidth < 90.dp -> if (text.length > 20) 14.sp else 16.sp
+            maxWidth < 130.dp -> if (text.length > 20) 17.sp else 19.sp
+            text.length > 28 -> 20.sp
+            text.length > 20 -> 22.sp
+            else -> 24.sp
         }
+        // se reduce solo lo necesario para que la palabra más larga quepa en un renglón
+        val fontSize = minOf(baseSize.value, maxOf(12f, maxWidth.value / (longestWord * 0.65f))).sp
         val lineHeight = fontSize * 1.15f
 
         Text(
