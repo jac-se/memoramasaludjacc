@@ -17,6 +17,7 @@ androidxFragment = "1.8.9"
 
 [libraries]
 play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version = "24.9.0" }
+user-messaging-platform = { group = "com.google.android.ump", name = "user-messaging-platform", version = "3.2.0" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

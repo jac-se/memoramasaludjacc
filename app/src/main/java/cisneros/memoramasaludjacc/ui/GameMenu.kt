@@ -11,6 +11,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalContext
+import cisneros.memoramasaludjacc.ads.Ads
+import cisneros.memoramasaludjacc.playgames.findActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +34,12 @@ fun GameMenuScreen(onMemorama: () -> Unit, onLoteria: () -> Unit, onSopa: () -> 
         GameOption("🔤", "Sopa de letras", "Busca palabras de salud", onSopa)
         GameOption("🀄", "Mahjong de la salud", "Junta las fichas iguales", onMahjong)
         GameOption("🃏", "Mi álbum", "Tus cartas coleccionadas", onAlbum)
+        if (Ads.privacyOptionsRequired) {
+            val activity = LocalContext.current.findActivity()
+            TextButton(onClick = { activity?.let(Ads::showPrivacyOptions) }) {
+                Text("Opciones de privacidad de anuncios", fontSize = 18.sp)
+            }
+        }
     }
 }
 

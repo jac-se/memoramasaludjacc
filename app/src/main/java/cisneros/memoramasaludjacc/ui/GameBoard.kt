@@ -145,7 +145,8 @@ fun GameBoard(
     onExit: () -> Unit,
     onCompleted: (moves: Int, elapsedMillis: Long) -> Unit = { _, _ -> },
     onShowLeaderboard: (() -> Unit)? = null,
-    canShowLeaderboard: Boolean = false
+    canShowLeaderboard: Boolean = false,
+    onRestart: (restart: () -> Unit) -> Unit = { it() }
 ) {
     val pack = level.pack
     val themeColor = pack.themeColor
@@ -392,8 +393,10 @@ fun GameBoard(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = {
-                        seed++
-                        startElapsedRealtime = SystemClock.elapsedRealtime()
+                        onRestart {
+                            seed++
+                            startElapsedRealtime = SystemClock.elapsedRealtime()
+                        }
                     },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)

@@ -68,7 +68,7 @@ fun LoteriaScreen(adBreak: AdBreak, onWin: () -> Unit) {
             Button(
                 onClick = {
                     aviso = ""
-                    if (gano) adBreak.gameOver { semilla = Random.nextInt() } else cantadas++
+                    if (gano) adBreak.pause { semilla = Random.nextInt() } else cantadas++
                 },
                 enabled = gano || quedanCartas,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp)

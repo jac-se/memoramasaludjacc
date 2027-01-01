@@ -6,6 +6,11 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// Identificadores reales de AdMob: ponerlos en gradle.properties para publicar con anuncios.
+val admobAppId = providers.gradleProperty("admobAppId").orNull.orEmpty()
+val admobInterstitialId = providers.gradleProperty("admobInterstitialId").orNull.orEmpty()
+val releaseAds = admobAppId.isNotBlank() && admobInterstitialId.isNotBlank()
+
 android {
     namespace = "cisneros.memoramasaludjacc"
     compileSdk {
@@ -23,12 +28,29 @@ android {
     }
 
     buildTypes {
+        debug {
+            // identificadores de PRUEBA publicados por Google
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
+        }
         release {
+            manifestPlaceholders["admobAppId"] = admobAppId
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$admobInterstitialId\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+    }
+    sourceSets {
+        getByName("debug") {
+            java.srcDir("src/ads/java")
+            manifest.srcFile("src/ads/AndroidManifest.xml")
+        }
+        getByName("release") {
+            java.srcDir(if (releaseAds) "src/ads/java" else "src/noads/java")
+            if (releaseAds) manifest.srcFile("src/ads/AndroidManifest.xml")
         }
     }
     compileOptions {
@@ -37,6 +59,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -72,6 +95,11 @@ dependencies {
     implementation("com.google.android.play:review:2.0.2")
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.androidx.fragment.ktx)
-    // Anuncios de prueba: solo en debug para no cambiar la versión publicada
+    // Anuncios: siempre en debug (de prueba); en release solo con identificadores reales
     debugImplementation(libs.play.services.ads)
+    debugImplementation(libs.user.messaging.platform)
+    if (releaseAds) {
+        releaseImplementation(libs.play.services.ads)
+        releaseImplementation(libs.user.messaging.platform)
+    }
 }

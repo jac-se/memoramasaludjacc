@@ -614,14 +614,14 @@ fun App() {
 
     MemoramaSaludJaccTheme {
         val adBreak = rememberAdBreak()
-        val premiar = rememberPremio()
+        val darCarta = rememberPremio()
+        val premiar = {
+            adBreak.gameWon()
+            darCarta()
+        }
         fun leaveLevel(next: () -> Unit) {
-            if (levelFinished) {
                 levelFinished = false
-                adBreak.gameOver(next)
-            } else {
-                next()
-            }
+                adBreak.pause(next)
         }
         fun goBack() {
             if (playingLevelNumber != null || introLevelNumber != null) {
@@ -631,7 +631,7 @@ fun App() {
                     if (isCompactScreen) homeScreen = HomeScreen.MainMenu
                 }
             } else {
-                section = Section.Menu
+                adBreak.pause { section = Section.Menu }
             }
         }
         BackHandler(enabled = section != Section.Menu) { goBack() }
@@ -885,6 +885,7 @@ fun App() {
                             }
                         },
                         onExit = { leaveLevel { playingLevelNumber = null } },
+                        onRestart = { restart -> leaveLevel(restart) },
                         onCompleted = { moves, elapsedMillis ->
                             if (!levelFinished) premiar()
                             levelFinished = true

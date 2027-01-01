@@ -127,7 +127,7 @@ fun MahjongScreen(adBreak: AdBreak, onWin: () -> Unit) {
 
         if (gano) {
             Button(
-                onClick = { adBreak.gameOver { semilla = Random.nextInt() } },
+                onClick = { adBreak.pause { semilla = Random.nextInt() } },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp)
             ) {
                 Text("Jugar otra vez", fontSize = 22.sp)
